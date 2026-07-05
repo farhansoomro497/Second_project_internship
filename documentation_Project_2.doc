@@ -1,0 +1,125 @@
+                  Name : Farhan Ali
+             Institute : mehran uet
+                Domain : Java Programmer
+             Internship: Decodelabs
+             Submitted TO: Decodelabs
+
+
+This is first project Of My Internship and is about Students Grading System 
+it contain two of the classes working together through main method in grading class
+
+
+class No 1:(student Class)
+
+import java.util.Scanner;
+
+public class Student{
+    private String Name,Rollno,Batch;
+    private int numberOfSubjects;
+    private int grades[];
+    public Student(){
+        SetStudentAttributes();
+    }
+public Student(String Name,String Rollno,String Batch,int grades[]){
+    this.Name=Name;
+    this.Rollno=Rollno;
+    this.Batch=Batch;
+    this.numberOfSubjects=grades.length;
+    this.grades=new int[grades.length];
+    for(int i=0;i<grades.length;i++){
+this.grades[i]=grades[i];    
+    }
+
+}
+public int getNumberOfSubject(){
+    return numberOfSubjects;
+}
+public String getName(){
+    return Name;
+}
+public String getRollNo(){
+    return Rollno;
+}
+public int getTotalNumber(){
+    int total=0;
+    for(int i=0;i<grades.length;i++){
+        total+=grades[i];
+    }
+    return total;
+}
+public void SetStudentAttributes(){
+    Scanner sc=new Scanner(System.in);
+    System.out.println("Enter Student Name");
+    Name=sc.nextLine();
+    System.out.println("Enter Student Roll Number");
+    Rollno=sc.nextLine();   
+    System.out.println("Enter No of Subjects");
+numberOfSubjects=sc.nextInt();
+grades=new int[numberOfSubjects];
+for(int i=0;i<numberOfSubjects;i++){
+    System.out.println("Enter Marks OF Subject Number "+(i+1));
+    grades[i]=sc.nextInt();
+}
+}
+
+
+}
+
+Class no 2:(StudentGradeSystem) that controls overall function of the project...
+public class StudentGradeSystem extends Student{
+char gradeAssigned;
+public StudentGradeSystem(){
+    super();
+    
+    int totalNumber=getTotalNumber();
+    int numberOfSubj=getNumberOfSubject();
+    int percentage=calculatePercentage(numberOfSubj,totalNumber);
+    assignGrade(percentage);
+}
+public StudentGradeSystem(String Name, String Rollno, String Batch,int grades[]){
+    super(Name,Rollno,Batch,grades);
+
+    int totalNumber=getTotalNumber();
+    int numberOfSubj=grades.length;
+    int percentage=calculatePercentage(numberOfSubj,totalNumber);
+    assignGrade(percentage);
+}
+public int calculatePercentage(int numberOfSubj,int totalNumbersAcheived){
+return (totalNumbersAcheived/numberOfSubj)*100;
+
+}
+public void assignGrade(int percentage){
+    if(percentage>=90){
+        gradeAssigned='A';
+    }
+    else if(percentage>=80 && percentage<90){
+        gradeAssigned='B';
+    }
+    else if(percentage>=70 && percentage<80){
+        gradeAssigned='C';
+    }
+    else if(percentage>=60 && percentage<70){
+        gradeAssigned='D';
+    }
+    else{
+        gradeAssigned='F';
+    }
+}
+public void ShowDetailedReport(){
+    System.out.println("Student Name: "+getName());
+    System.out.println("Student Roll Number: "+getRollNo());
+    System.out.println("Total Number of Subjects: "+getNumberOfSubject());
+    System.out.println("Total Marks Obtained: "+getTotalNumber());
+    System.out.println("Grade Assigned: "+gradeAssigned);
+}
+
+public static void main(String[] arg){
+    StudentGradeSystem sgs=new StudentGradeSystem();
+
+    sgs.ShowDetailedReport();
+}
+
+
+}
+
+
